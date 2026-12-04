@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en-US">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plate Studio — Layered image editor</title>
+<link rel="icon" href="mark.svg"><script src="dist/bundle.js"></script><script src="ag-psd.js"></script>
+<link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script>
+</head>
+<body>
+	<header class="studio-head"><div class="brand"><img src="mark.svg" alt="">Plate <em>Studio</em></div>
+<div class="document-label" id="document-label">Untitled</div>
+<button id="engine" aria-pressed="false">Photopea online</button><div class="file-actions"><button id="open-doc">Open file</button><button id="save-doc">Save project</button><button id="export-doc">Export PSD</button></div></header>
+<input type="file" hidden id="studio-file" accept=".psd,.json,image/*">
+<div class="wrapper">
+
+		<nav aria-label="Main Menu" class="main_menu" id="main_menu"></nav>
+		
+		<div class="submenu">
+			<span class="options-label">Tool options</span>
+			<div class="block attributes" id="action_attributes"></div>
+			<button class="undo_button" id="undo_button" type="button">
+				<span class="sr_only">Undo</span>
+			</button>
+		</div>
+		
+		<div class="sidebar_left" id="tools_container"></div>
+
+
+		<div class="middle_area" id="middle_area">
+
+			<canvas class="ruler_left" id="ruler_left"></canvas>
+			<canvas class="ruler_top" id="ruler_top"></canvas>
+
+			<div class="main_wrapper" id="main_wrapper">
+				<div class="canvas_wrapper" id="canvas_wrapper">
+					<div id="mouse"></div>
+					<div class="transparent-grid" id="canvas_minipaint_background"></div>
+					<canvas id="canvas_minipaint">
+						<div class="trn error">
+							Your browser does not support canvas or JavaScript is not enabled.
+						</div>
+					</canvas>
+				</div>
+			</div>
+		</div>
+
+		<div class="sidebar_right">
+			<div class="preview block">
+				<h2 class="trn toggle" data-target="toggle_preview">Preview</h2>
+				<div id="toggle_preview"></div>
+			</div>
+			
+			<div class="colors block">
+				<h2 class="trn toggle" data-target="toggle_colors">Colors</h2>
+				<div class="content" id="toggle_colors"></div>
+			</div>
+			
+			<div class="block" id="info_base">
+				<h2 class="trn toggle toggle-full" data-target="toggle_info">Information</h2>
+				<div class="content" id="toggle_info"></div>
+			</div>
+			
+			<div class="details block" id="details_base">
+				<h2 class="trn toggle toggle-full" data-target="toggle_details">Layer details</h2>
+				<div class="content details-content" id="toggle_details"></div>
+			</div>
+			
+			<div class="layers block">
+				<h2 class="trn">Layers</h2>
+				<div class="content" id="layers_base"></div>
+			</div>
+		</div>
+	</div>
+	<div class="mobile_menu">
+		<button class="left_mobile_menu" id="left_mobile_menu_button" type="button">
+			<span class="sr_only">Toggle Menu</span>
+		</button>
+		<button class="right_mobile_menu" id="mobile_menu_button" type="button">
+			<span class="sr_only">Toggle Menu</span>
+		</button>
+	</div>
+	<div class="hidden" id="tmp"></div>
+	<div id="popups"></div>
+<section id="online" hidden><iframe title="Photopea online editor" referrerpolicy="no-referrer"></iframe><a href="https://www.photopea.com/" target="_blank" rel="noopener noreferrer">Open Photopea in a separate tab</a></section><footer class="studio-foot"><span id="status" role="status">Opening workspace…</span><button id="guide">Workspace guide</button></footer>
+<dialog id="help"><h1>Workspace guide</h1><p>Use <b>Open file</b> for a photo, PSD or saved project. Choose <b>File → New</b> for a blank canvas. Drop a photo onto the canvas to add a layer.</p><p><b>Save project</b> keeps editable text, shapes and effects in a JSON file. Open it again to resume editing.</p><p><b>Export PSD</b> writes raster layers. Use <b>File → Export</b> for PNG, JPEG and other image formats. Look under Help for tool shortcuts.</p><p>The opening artwork is a layered practice document. Select a layer to move it, change opacity or add an effect.</p><p>Powered by miniPaint and ag-psd. <a href="licenses/miniPaint.txt" target="_blank">miniPaint license</a> · <a href="licenses/ag-psd.txt" target="_blank">ag-psd license</a></p><button onclick="this.closest('dialog').close()">Close guide</button></dialog>
+</body>
+</html>
